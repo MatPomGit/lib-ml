@@ -1,10 +1,10 @@
 schema_version: 1
 template_version: "1.0.0"
 repository_type: lib
-component_id: REPLACE_COMPONENT_ID
+component_id: lib-ml
 programme: null
-owner: REPLACE_OWNER
-updated: null
+owner: Mateusz Pomianek
+updated: 2026-11-29
 lifecycle: scaffold
 evidence_status: not_run
 device_validation_status: not_applicable

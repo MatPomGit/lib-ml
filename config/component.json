@@ -2,15 +2,15 @@
   "schema_version": 1,
   "template_version": "1.0.0",
   "type": "lib",
-  "component_id": "REPLACE_LIB_ID",
-  "display_name": "REPLACE_LIB_TITLE",
+  "component_id": "lib-ml",
+  "display_name": "lib-ml",
   "version": "0.1.0",
   "release_status": "scaffold",
-  "owner": "REPLACE_OWNER",
+  "owner": "Mateusz Pomianek",
   "license_spdx": "Apache-2.0",
-  "language": "REPLACE_LANGUAGE",
-  "distribution_kind": "unselected",
-  "package_identifier": "REPLACE_PACKAGE_ID",
+  "language": "Python",
+  "distribution_kind": "python",
+  "package_identifier": "lib-ml",
   "source_paths": [
     "src"
   ],
@@ -18,10 +18,13 @@
   "dependencies": [],
   "peer_dependencies": [],
   "consumers": [],
-  "supported_platforms": [],
+  "supported_platforms": [
+    "Linux",
+    "Windows"
+  ],
   "compatibility": [],
-  "repository_url": "REPLACE_REPOSITORY_URL",
-  "documentation_url": "REPLACE_DOCS_URL",
+  "repository_url": "https://github.com/MatPomGit/lib-ml",
+  "documentation_url": "https://github.com/MatPomGit/lib-ml/blob/main/README.md",
   "published_package_url": null,
   "dependency_lockfiles": []
 }
