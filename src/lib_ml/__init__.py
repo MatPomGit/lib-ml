@@ -42,3 +42,27 @@ def group_split(groups, *, seed=0, validation=0.2, test=0.2):
     for index, group in enumerate(groups):
         result["val" if group in val else "test" if group in tst else "train"].append(index)
     return result
+
+
+def average_precision(tp, fp, positives):
+    """Interpolated AP from score-ordered threshold increments."""
+    tp, fp = list(tp), list(fp)
+    if type(positives) is not int or positives <= 0:
+        raise ValueError("Expected positive reference count")
+    if len(tp) != len(fp) or any(type(x) is not int or x < 0 for x in tp + fp):
+        raise ValueError("Invalid detection counts")
+    if sum(tp) > positives:
+        raise ValueError("Too many true positives")
+    recall, precision = [0.0], [0.0]
+    t = f = 0
+    for dt, df in zip(tp, fp):
+        t += dt
+        f += df
+        recall.append(t / positives)
+        precision.append(t / (t + f) if t + f else 0.0)
+    recall.append(1.0)
+    precision.append(0.0)
+    for i in range(len(precision) - 2, -1, -1):
+        precision[i] = max(precision[i], precision[i + 1])
+    return sum((recall[i] - recall[i - 1]) * precision[i]
+               for i in range(1, len(recall)))
